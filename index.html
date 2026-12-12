@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一份面向课堂实践的 AI 学习手册：学习如何提问、验证、使用 DeepSeek、ChatGPT、Codex 与 GitHub，并完成一个真正感兴趣的作品。">
+  <meta name="theme-color" content="#f1ede2">
+  <title>AI 学习现场 · 从问题到作品</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f1ede2'/%3E%3Cpath d='M12 15h31c6 0 10 4 10 10v24H23c-7 0-11-5-11-11V15Z' fill='none' stroke='%23151515' stroke-width='4'/%3E%3Cpath d='M23 26h20M23 35h15' stroke='%23151515' stroke-width='4'/%3E%3Ccircle cx='49' cy='15' r='7' fill='%23ff5a36'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="read-progress" aria-hidden="true"><span id="readProgress"></span></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="返回页面顶部">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" role="img">
+          <path d="M6 8h18c5 0 10 4 10 10v14H16C10 32 6 27 6 22V8Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M14 16h12M14 22h9" stroke="currentColor" stroke-width="2.2"/>
+          <circle cx="29" cy="8" r="4" fill="var(--signal)"/>
+        </svg>
+      </span>
+      <span>
+        <strong>AI 学习现场</strong>
+        <small>FIELD NOTES / 课堂实践版</small>
+      </span>
+    </a>
+
+    <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="siteNav">
+      <span></span><span></span>
+      <span class="sr-only">打开导航</span>
+    </button>
+
+    <nav class="site-nav" id="siteNav" aria-label="主要导航">
+      <a href="#learning-loop">学习法</a>
+      <a href="#prompt-lab">提示词</a>
+      <a href="#toolstack">工具链</a>
+      <a href="#project-lab">做作品</a>
+      <a href="#github">GitHub</a>
+      <a href="#assignments">作业</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换夜读主题">
+        <span aria-hidden="true">◐</span>
+        <span class="theme-label">夜读</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-copy reveal">
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          AI × 学习 × 行动
+          <span class="issue">NOTE 001</span>
+        </div>
+        <h1><span class="hero-line">别只问 AI 答案，</span><br><em>和它一起做研究。</em></h1>
+        <p class="hero-lead">
+          这是一份从课堂现场长出来的学习笔记。我们会把模糊的好奇心，变成能追问的问题；
+          把一次问答，变成可验证的过程；最后用 Codex 与 GitHub，把它做成可以分享的作品。
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#learning-loop">
+            开始学习
+            <span aria-hidden="true">↘</span>
+          </a>
+          <a class="button button-ghost" href="#prompt-lab">打开提示词工作台</a>
+        </div>
+        <dl class="hero-stats" aria-label="学习路径概览">
+          <div><dt>06</dt><dd>核心模块</dd></div>
+          <div><dt>08</dt><dd>动手练习</dd></div>
+          <div><dt>01</dt><dd>完整作品</dd></div>
+        </dl>
+        <p class="edition-note">建议路径 · 可按自己的课题自由重组</p>
+      </div>
+
+      <div class="hero-art reveal" aria-label="学习循环示意图：提出、追问、验证、制作">
+        <div class="art-orbit" aria-hidden="true">
+          <span class="orbit-line orbit-line-a"></span>
+          <span class="orbit-line orbit-line-b"></span>
+          <span class="orbit-dot orbit-dot-a"></span>
+          <span class="orbit-dot orbit-dot-b"></span>
+          <div class="orbit-center">
+            <small>LEARN<br>BY MAKING</small>
+            <strong>做中学</strong>
+            <span>不是复制答案</span>
+          </div>
+          <span class="orbit-label label-one">提出</span>
+          <span class="orbit-label label-two">验证</span>
+          <span class="orbit-label label-three">制作</span>
+          <span class="orbit-label label-four">反思</span>
+        </div>
+
+        <article class="note-card note-card-main">
+          <div class="tape" aria-hidden="true"></div>
+          <header>
+            <span>FIELD NOTE 01</span>
+            <span class="scribble">真实问题</span>
+          </header>
+          <h2>“为什么我收藏了很多资料，<br>却还是不会做？”</h2>
+          <div class="annotated-line">
+            <span>AI 可以先做：拆解卡点、提供解释、生成练习</span>
+            <b>但不能替我做：判断、验证、坚持</b>
+          </div>
+          <footer>
+            <span class="stamp">已复盘</span>
+            <span>✓ 写下问题</span>
+            <span>→ 做出最小版本</span>
+          </footer>
+        </article>
+        <span class="hand-note" aria-hidden="true">重点是过程留下证据 ↗</span>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="课程关键词">
+      <div>
+        <span>学会追问</span><b>✳</b>
+        <span>保留证据</span><b>✳</b>
+        <span>交叉验证</span><b>✳</b>
+        <span>做出原型</span><b>✳</b>
+        <span>公开复盘</span><b>✳</b>
+        <span>学会追问</span><b>✳</b>
+        <span>保留证据</span><b>✳</b>
+        <span>交叉验证</span><b>✳</b>
+      </div>
+    </div>
+
+    <div class="page-shell">
+      <aside class="lesson-index" aria-label="本页目录">
+        <div class="index-title">
+          <span>INDEX</span>
+          <strong>课程索引</strong>
+        </div>
+        <nav>
+          <a href="#learning-loop"><span>00</span>学习循环</a>
+          <a href="#prompt-lab"><span>01</span>提示词实验</a>
+          <a href="#toolstack"><span>02</span>工具接力</a>
+          <a href="#project-lab"><span>03</span>兴趣作品</a>
+          <a href="#github"><span>04</span>GitHub 工作流</a>
+          <a href="#assignments"><span>05</span>课堂作业</a>
+          <a href="#assessment"><span>06</span>结课与评价</a>
+        </nav>
+        <div class="index-note">
+          <span>本页原则</span>
+          <p>AI 生成的内容默认是“草稿”，不是“事实”。</p>
+        </div>
+      </aside>
+
+      <div class="lesson-content">
+        <section class="lesson-section" id="learning-loop">
+          <header class="section-head reveal">
+            <div>
+              <p class="section-kicker">MODULE 00 / 学习观</p>
+              <h2>把 AI 从“答案机器”<br>变成“认知陪练”</h2>
+            </div>
+            <p>
+              真正有用的学习，不是让 AI 替你完成，而是让每一步思考都更清楚：
+              我现在要解决什么？我凭什么相信它？我怎样把它做出来？
+            </p>
+          </header>
+
+          <div class="loop-board reveal">
+            <article>
+              <span class="loop-num">01</span>
+              <div class="loop-icon">?</div>
+              <h3>提出</h3>
+              <p>先写自己的初步解释，再让 AI 帮你看盲区。</p>
+              <small>产出：问题陈述</small>
+            </article>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <article>
+              <span class="loop-num">02</span>
+              <div class="loop-icon">⌁</div>
+              <h3>追问</h3>
+              <p>要求举例、反例、步骤和不确定之处。</p>
+              <small>产出：追问记录</small>
+            </article>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <article>
+              <span class="loop-num">03</span>
+              <div class="loop-icon">✓</div>
+              <h3>验证</h3>
+              <p>回到教材、论文、原始数据或可运行代码核对。</p>
+              <small>产出：证据链接</small>
+            </article>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <article>
+              <span class="loop-num">04</span>
+              <div class="loop-icon">↗</div>
+              <h3>制作</h3>
+              <p>把理解变成卡片、脚本、实验或一个小网站。</p>
+              <small>产出：可展示原型</small>
+            </article>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <article>
+              <span class="loop-num">05</span>
+              <div class="loop-icon">↺</div>
+              <h3>反思</h3>
+              <p>记录 AI 哪里帮到了你，哪里差点把你带偏。</p>
+              <small>产出：复盘笔记</small>
+            </article>
+          </div>
+
+          <div class="two-column-notes">
+            <article class="margin-card coral reveal">
+              <p class="mini-label">先记住</p>
+              <h3>好问题比“万能提示词”更重要</h3>
+              <p>
+                “帮我学会微积分”太宽。改成“我已经会求导，但不会判断积分该用换元还是分部；
+                请用三道题教我区分，并先不要给完整答案。”问题立刻可执行。
+              </p>
+            </article>
+            <article class="margin-card blue reveal">
+              <p class="mini-label">保留人的位置</p>
+              <ul class="check-list">
+                <li>最终判断由你负责</li>
+                <li>事实至少找到一个独立来源</li>
+                <li>代码必须实际运行</li>
+                <li>作品里标明 AI 参与环节</li>
+              </ul>
+            </article>
+          </div>
+
+          <blockquote class="big-quote reveal">
+            <span>“</span>
+            <p>AI 最适合放大你已经开始的思考，<br>而不是替你开始思考。</p>
+            <cite>— 本课的学习底线</cite>
+          </blockquote>
+        </section>
+
+        <section class="lesson-section" id="prompt-lab">
+          <header class="section-head reveal">
+            <div>
+              <p class="section-kicker">MODULE 01 / 指令设计</p>
+              <h2>写一条能让工作<br>真正推进的指令</h2>
+            </div>
+            <p>
+              不背“咒语”。把任务、背景、约束、输出格式和验证方式说清楚，
+              比堆砌“你是一位世界级专家”有效得多。
+            </p>
+          </header>
+
+          <div class="prompt-lab reveal">
+            <div class="lab-head">
+              <div>
+                <span>INTERACTIVE / 互动实验</span>
+                <h3>提示词装配台</h3>
+              </div>
+              <div class="lab-status"><span></span>本地生成，不上传内容</div>
+            </div>
+
+            <div class="template-tabs" role="tablist" aria-label="选择提示词模板">
+              <button class="template-tab active" type="button" role="tab" aria-selected="true" data-template="concept">理解概念</button>
+              <button class="template-tab" type="button" role="tab" aria-selected="false" data-template="debug">调试代码</button>
+              <button class="template-tab" type="button" role="tab" aria-selected="false" data-template="critique">审阅作品</button>
+              <button class="template-tab" type="button" role="tab" aria-selected="false" data-template="research">整理资料</button>
+            </div>
+
+            <div class="prompt-workspace">
+              <form class="prompt-form" id="promptForm">
+                <label>
+                  <span>你的目标</span>
+                  <input id="promptGoal" type="text" value="理解机会成本，并判断一个选课决策" autocomplete="off">
+                </label>
+                <label>
+                  <span>背景与当前水平</span>
+                  <textarea id="promptContext" rows="3">我是大一学生，已经看过教材定义。我能复述概念，但遇到真实选择时不会比较。</textarea>
+                </label>
+                <label>
+                  <span>限制条件</span>
+                  <input id="promptConstraint" type="text" value="先别直接替我选；用校园生活例子；控制在 300 字左右" autocomplete="off">
+                </label>
+                <label>
+                  <span>希望的输出</span>
+                  <input id="promptFormat" type="text" value="一张三步判断表 + 两道检查题 + 一处常见误区" autocomplete="off">
+                </label>
+              </form>
+
+              <div class="prompt-output-panel">
+                <div class="output-toolbar">
+                  <span>生成结果</span>
+                  <button class="copy-button" id="copyPrompt" type="button">复制提示词</button>
+                </div>
+                <pre id="promptTextOutput" tabindex="0" aria-live="polite"></pre>
+                <p class="output-tip">试着发送后继续追问：“你最不确定哪一点？给出反例。”</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-anatomy reveal">
+            <div class="anatomy-title">
+              <p class="section-kicker">PROMPT ANATOMY</p>
+              <h3>一条清楚指令的 6 个零件</h3>
+            </div>
+            <ol>
+              <li><span>任务</span><p>要完成什么，不要只写“帮我看看”。</p></li>
+              <li><span>背景</span><p>对象、场景、你已知什么、卡在哪里。</p></li>
+              <li><span>约束</span><p>篇幅、语气、资料来源、不能做什么。</p></li>
+              <li><span>格式</span><p>表格、步骤、代码、提纲或可复制文本。</p></li>
+              <li><span>证据</span><p>要求引用来源、给出处或展示推理过程。</p></li>
+              <li><span>校准</span><p>让它标注不确定性，并邀请你继续追问。</p></li>
+            </ol>
+          </div>
+
+          <div class="before-after reveal">
+            <article class="prompt-before">
+              <div class="card-label">低效指令</div>
+              <p>“帮我写一篇关于气候变化的文章。”</p>
+              <ul>
+                <li>不知道课程要求与读者</li>
+                <li>没有范围和证据标准</li>
+                <li>AI 只能给出通用稿</li>
+              </ul>
+            </article>
+            <div class="swap-mark" aria-hidden="true">→</div>
+            <article class="prompt-after">
+              <div class="card-label">可执行指令</div>
+              <p>
+                “我要给高中社团写一篇 800 字科普，主题是‘城市热岛为什么在夜间更明显’。
+                请先列出 4 个必须核实的科学事实，再给出文章结构。引用 IPCC 或同行评审论文，
+                不确定处明确标注。不要替我编造本地数据。”
+              </p>
+              <div class="tag-row">
+                <span>场景</span><span>读者</span><span>字数</span><span>证据</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="lesson-section tool-section" id="toolstack">
+          <header class="section-head reveal">
+            <div>
+              <p class="section-kicker">MODULE 02 / 工具协作</p>
+              <h2>不是一个 AI 包打天下，<br>而是让工具接力</h2>
+            </div>
+            <p>
+              ChatGPT、DeepSeek、Codex 各有擅长场景。真正要学的不是“站队”，
+              而是判断当前任务应该交给谁、交接什么材料、最后由谁验收。
+            </p>
+          </header>
+
+          <div class="tool-stack reveal">
+            <article class="tool-card chatgpt" data-tool="chatgpt">
+              <div class="tool-topline"><span>01 / THINK</span><span class="tool-dot"></span></div>
+              <h3>ChatGPT</h3>
+              <p class="tool-use">解释、拆题、对话式反馈</p>
+              <p>适合把复杂问题说成人能理解的结构，帮助你形成提纲、检查论证与准备展示。</p>
+              <div class="tool-best">
+                <span>最适合</span>
+                <b>先想清楚“要做什么”</b>
+              </div>
+            </article>
+            <article class="tool-card deepseek" data-tool="deepseek">
+              <div class="tool-topline"><span>02 / CHALLENGE</span><span class="tool-dot"></span></div>
+              <h3>DeepSeek</h3>
+              <p class="tool-use">另一种解释、反方视角、代码推理</p>
+              <p>适合做“第二意见”：比较同一问题的不同思路，主动寻找主模型遗漏的假设与反例。</p>
+              <div class="tool-best">
+                <span>最适合</span>
+                <b>交叉验证与思路碰撞</b>
+              </div>
+            </article>
+            <article class="tool-card codex" data-tool="codex">
+              <div class="tool-topline"><span>03 / BUILD</span><span class="tool-dot"></span></div>
+              <h3>Codex</h3>
+              <p class="tool-use">读项目、改文件、运行测试</p>
+              <p>在本地或云端编程环境中工作，能围绕仓库完成任务。它做的每一行改动仍要被检查。</p>
+              <div class="tool-best">
+                <span>最适合</span>
+                <b>把想法变成可运行作品</b>
+              </div>
+            </article>
+          </div>
+
+          <div class="reality-check reveal">
+            <div class="reality-mark">!</div>
+            <div>
+              <p class="mini-label">课堂纠偏 / 关于“把 Codex 插进 ChatGPT”</p>
+              <h3>先把三件事拆开，再谈连接</h3>
+              <p>
+                Codex 是 OpenAI 的编程代理，DeepSeek 提供自己的模型与兼容 API。并没有一个通用官方开关，
+                能把“DeepSeek 界面里的 Codex”直接拖进 ChatGPT。课堂中更准确的说法是：
+                <strong>让不同模型和工具通过复制粘贴、API 或 MCP 应用进行协作。</strong>
+              </p>
+            </div>
+          </div>
+
+          <div class="handoff-board reveal">
+            <p class="section-kicker">THE HANDOFF / 一次真实接力</p>
+            <h3>从模糊兴趣，到能运行的作品</h3>
+            <div class="handoff-flow">
+              <article>
+                <span class="handoff-index">A</span>
+                <div>
+                  <strong>ChatGPT · 定义任务</strong>
+                  <p>“我想做校园安静地图，请帮我识别用户、数据和最小功能。”</p>
+                </div>
+                <small>交接：项目简报</small>
+              </article>
+              <article>
+                <span class="handoff-index">B</span>
+                <div>
+                  <strong>DeepSeek · 主动挑错</strong>
+                  <p>“请反驳这个方案，指出隐私风险、采样偏差和无法证明的地方。”</p>
+                </div>
+                <small>交接：风险清单</small>
+              </article>
+              <article>
+                <span class="handoff-index">C</span>
+                <div>
+                  <strong>Codex · 制作与测试</strong>
+                  <p>在项目文件夹中读取说明，完成页面、示例数据和可访问性检查。</p>
+                </div>
+                <small>交接：代码差异 + 测试结果</small>
+              </article>
+              <article>
+                <span class="handoff-index">D</span>
+                <div>
+                  <strong>你 · 验收与说明</strong>
+                  <p>亲自试用、核对数据、解释局限，再决定是否公开。</p>
+                </div>
+                <small>交接：可展示成果</small>
+              </article>
+            </div>
+          </div>
+
+          <div class="connection-options">
+            <article class="option-card reveal">
+              <span class="option-no">A</span>
+              <h3>零代码接力</h3>
+              <p>最稳妥的课堂方式。把“任务、输入、输出要求”复制到不同工具，再用同一张验收表比较。</p>
+              <div class="option-tag">复制粘贴 · 立刻可用</div>
+            </article>
+            <article class="option-card reveal">
+              <span class="option-no">B</span>
+              <h3>API 后端接力</h3>
+              <p>自建小服务调用 DeepSeek 兼容接口，再把结构化结果交给 ChatGPT 或自己的应用。</p>
+              <div class="option-tag">需要密钥与服务端 · 不要把密钥放网页</div>
+            </article>
+            <article class="option-card reveal">
+              <span class="option-no">C</span>
+              <h3>MCP / 应用连接</h3>
+              <p>通过受支持的应用或 MCP 服务，让 ChatGPT 或 Codex 调用经过批准的外部工具与数据。</p>
+              <div class="option-tag">受账号、权限与平台设置限制</div>
+            </article>
+          </div>
+
+          <div class="code-note reveal">
+            <div class="code-copy">
+              <span class="mini-label">API 示意 / 只放服务端</span>
+              <h3>DeepSeek 兼容接口的最小骨架</h3>
+              <p>
+                DeepSeek 官方文档说明其 API 兼容 OpenAI SDK 格式。下面只演示“在哪里调用”，
+                密钥应放在服务器环境变量中；浏览器前端直接暴露密钥是不安全的。
+              </p>
+              <a href="https://api-docs.deepseek.com/zh-cn/" target="_blank" rel="noreferrer">查看 DeepSeek 官方快速开始 ↗</a>
+            </div>
+            <div class="code-window">
+              <div class="code-top"><span>server.py</span><button class="copy-code" type="button" data-copy-target="deepseekCode">复制</button></div>
+              <pre id="deepseekCode"><code>from openai import OpenAI
+import os
+
+client = OpenAI(
+    api_key=os.environ["DEEPSEEK_API_KEY"],
+    base_url="https://api.deepseek.com",
+)
+
+# 让模型做“审稿人”，而不是直接替你定稿
+result = client.chat.completions.create(
+    model="你的模型名",
+    messages=[{
+        "role": "user",
+        "content": "指出这份项目方案最可能失败的三个原因。"
+    }],
+)
+print(result.choices[0].message.content)</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="project-lab">
+          <header class="section-head reveal">
+            <div>
+              <p class="section-kicker">MODULE 03 / 作品实践</p>
+              <h2>从“我感兴趣”<br>走到“我做出来了”</h2>
+            </div>
+            <p>
+              兴趣不能只停在一个大词。把它收缩成具体用户、具体场景和最小成果，
+              才是 AI 能真正帮上忙的地方。
+            </p>
+          </header>
+
+          <div class="project-builder reveal">
+            <div class="builder-copy">
+              <span class="builder-step">PROJECT CANVAS / 4 STEPS</span>
+              <h3>把兴趣写成一张项目卡</h3>
+              <p>改掉下面的示例，生成你的第一版项目简报。内容只保存在当前浏览器。</p>
+              <form id="projectForm">
+                <label>
+                  <span>01 · 你真正好奇什么？</span>
+                  <input id="projectTopic" type="text" value="校园里哪些时段最适合专注学习？">
+                </label>
+                <label>
+                  <span>02 · 谁会用？</span>
+                  <input id="projectUser" type="text" value="需要在两节课间找安静座位的学生">
+                </label>
+                <label>
+                  <span>03 · 最小成果是什么？</span>
+                  <input id="projectResult" type="text" value="一个带采样记录和隐私说明的安静时段地图">
+                </label>
+                <label>
+                  <span>04 · 用什么验证？</span>
+                  <input id="projectProof" type="text" value="20 次分贝采样 + 5 位同学试用自己的记录">
+                </label>
+              </form>
+            </div>
+            <div class="project-card-output">
+              <header>
+                <span>MY PROJECT / DRAFT</span>
+                <span id="projectDate">TODAY</span>
+              </header>
+              <p id="generatedProject">正在生成…</p>
+              <div class="project-evidence">
+                <span>证据</span>
+                <span>用户</span>
+                <span>限制</span>
+              </div>
+              <footer>
+                <button id="copyProject" type="button">复制项目简报</button>
+                <span>AI 只是合作者，结论要由你负责。</span>
+              </footer>
+            </div>
+          </div>
+
+          <div class="sample-project reveal">
+            <div class="sample-visual">
+              <div class="map-title">
+                <span>LIBRARY / 3F</span>
+                <b>安静地图 v0.1</b>
+              </div>
+              <div class="mini-map" aria-label="自习室安静度示例地图">
+                <span class="zone quiet">静</span>
+                <span class="zone medium">中</span>
+                <span class="zone busy">忙</span>
+                <span class="map-dot dot-1"></span>
+                <span class="map-dot dot-2"></span>
+                <span class="map-dot dot-3"></span>
+                <span class="map-legend">示例数据，非实时监测</span>
+              </div>
+            </div>
+            <div class="sample-copy">
+              <div class="sample-label">示例作业 / 不是你的真实提交</div>
+              <h3>项目 A：自习室安静时段地图</h3>
+              <p>
+                先用 20 条手动采样找出“哪个时段更安静”，再由 Codex 生成可交互页面。
+                页面不宣称实时监测，只展示记录时间、样本数、误差和隐私说明。
+              </p>
+              <div class="sample-metrics">
+                <div><strong>0.8</strong><span>首版耗时 / 小时</span></div>
+                <div><strong>20</strong><span>人工采样 / 条</span></div>
+                <div><strong>3</strong><span>已写明局限</span></div>
+              </div>
+              <div class="sample-lesson">
+                <span>这次真正学到的</span>
+                <p>AI 能很快写出页面，但“数据从哪里来、是否可信”必须由人完成。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="idea-wall">
+            <article class="idea-card reveal">
+              <div class="idea-top"><span>LOW CODE</span><span>≈ 2h</span></div>
+              <h3>家乡方言词卡</h3>
+              <p>收集 20 个家乡词，由 AI 帮助整理拼音、例句与来源，制作可检索词卡。</p>
+              <div class="tag-row"><span>文化</span><span>检索</span><span>访谈</span></div>
+            </article>
+            <article class="idea-card reveal">
+              <div class="idea-top"><span>DATA</span><span>≈ 4h</span></div>
+              <h3>我的睡眠线索</h3>
+              <p>记录连续 7 天的睡眠与状态，先做描述性图表，不把相关性说成因果。</p>
+              <div class="tag-row"><span>数据</span><span>健康</span><span>图表</span></div>
+            </article>
+            <article class="idea-card reveal">
+              <div class="idea-top"><span>WEB</span><span>≈ 3h</span></div>
+              <h3>课程概念关系图</h3>
+              <p>让 AI 帮抽取概念，再由你人工修订连接关系，做成可点击的小型知识地图。</p>
+              <div class="tag-row"><span>学习</span><span>可视化</span><span>网页</span></div>
+            </article>
+          </div>
+
+          <div class="project-rule reveal">
+            <span>项目收缩公式</span>
+            <p><b>具体的人</b> + <b>具体时刻</b> + <b>一个动作</b> + <b>可验证结果</b></p>
+            <small>例：帮“课间找座位的同学”，在“上午第二节课后”，完成“查安静区域”，并用“20 条采样”验证。</small>
+          </div>
+        </section>
+
+        <section class="lesson-section github-section" id="github">
+          <header class="section-head reveal">
+            <div>
+              <p class="section-kicker">MODULE 04 / 版本与协作</p>
+              <h2>GitHub 不是网盘，<br>它是作品的时间机器</h2>
+            </div>
+            <p>
+              仓库保存项目，提交记录改动，分支隔离实验，Pull Request 让修改先被讨论。
+              学会这套流程，你才能让 AI 的改动可追踪、可回退、可审查。
+            </p>
+          </header>
+
+          <div class="git-concepts reveal">
+            <article>
+              <div class="concept-icon folder" aria-hidden="true"></div>
+              <h3>Repository</h3>
+              <p>项目文件夹，包含代码、文档、图片与历史。</p>
+              <span>像一本会记住每次修改的册子</span>
+            </article>
+            <article>
+              <div class="concept-icon commit" aria-hidden="true"></div>
+              <h3>Commit</h3>
+              <p>一次有说明的检查点，只保存你主动选择的改动。</p>
+              <span>像给此刻拍一张快照</span>
+            </article>
+            <article>
+              <div class="concept-icon branch" aria-hidden="true"></div>
+              <h3>Branch</h3>
+              <p>一条独立实验线，失败了也不会直接破坏主线。</p>
+              <span>像在同一本书里开一条草稿支线</span>
+            </article>
+            <article>
+              <div class="concept-icon pr" aria-hidden="true"></div>
+              <h3>Pull Request</h3>
+              <p>提出“请把我的改动合并进来”，并邀请审查与讨论。</p>
+              <span>像带着证据提出修改提案</span>
+            </article>
+          </div>
+
+          <div class="git-lab reveal">
+            <div class="git-steps">
+              <p class="section-kicker">FIRST CONTRIBUTION / 课堂路线</p>
+              <h3>你的第一次小步提交</h3>
+              <ol class="step-list">
+                <li>
+                  <span>01</span>
+                  <div>
+                    <strong>先检查，不急着改</strong>
+                    <p>确认项目位置、当前分支和已有改动。不要让 AI 覆盖不认识的文件。</p>
+                    <code>git status</code>
+                  </div>
+                </li>
+                <li>
+                  <span>02</span>
+                  <div>
+                    <strong>建立实验分支</strong>
+                    <p>在独立分支完成一个小功能，随时可以回到主分支。</p>
+                    <code>git switch -c feat/quiet-map</code>
+                  </div>
+                </li>
+                <li>
+                  <span>03</span>
+                  <div>
+                    <strong>做一个小改动并验证</strong>
+                    <p>只完成一个明确目标。打开页面、运行测试，确认结果符合预期。</p>
+                    <code>git diff</code>
+                  </div>
+                </li>
+                <li>
+                  <span>04</span>
+                  <div>
+                    <strong>提交并推送</strong>
+                    <p>用清楚的消息记录“做了什么”，而不是“改了好多”。</p>
+                    <code>git commit -m "feat: add quiet-hours map"</code>
+                  </div>
+                </li>
+                <li>
+                  <span>05</span>
+                  <div>
+                    <strong>发起 Pull Request</strong>
+                    <p>说明问题、方案、验证方式与局限，请同学或老师审查。</p>
+                    <code>git push -u origin feat/quiet-map</code>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <aside class="git-checklist">
+              <p class="mini-label">COMMIT CHECK</p>
+              <h3>提交前四问</h3>
+              <label><input type="checkbox" data-task="git-1"><span>我是否只改了本次目标相关文件？</span></label>
+              <label><input type="checkbox" data-task="git-2"><span>我是否运行并检查了结果？</span></label>
+              <label><input type="checkbox" data-task="git-3"><span>提交说明能否让未来的我看懂？</span></label>
+              <label><input type="checkbox" data-task="git-4"><span>有没有误传密钥、隐私数据或大文件？</span></label>
+              <div class="safety-tape">永远不要把 API 密钥提交到公开仓库。</div>
+            </aside>
+          </div>
+
+          <div class="ai-git-rule reveal">
+            <div class="rule-left">
+              <span class="rule-badge">AI + GIT</span>
+              <h3>让 Codex 改代码，但由你看差异</h3>
+            </div>
+            <div class="rule-steps">
+              <span>1. 描述验收标准</span>
+              <span>2. 限制改动范围</span>
+              <span>3. 要求运行测试</span>
+              <span>4. 检查 diff</span>
+              <span>5. 人再提交</span>
+            </div>
+          </div>
+
+          <div class="action-extra reveal">
+            <div>
+              <p class="mini-label">BONUS / 自动检查</p>
+              <h3>GitHub Actions：每次推送都替你验一遍</h3>
+              <p>
+                静态网页也可以做基础检查。将工作流放进 <code>.github/workflows/</code>，
+                GitHub 会在推送时自动运行。先理解 YAML 在做什么，再让 AI 修改它。
+              </p>
+            </div>
+            <pre><code>name: Check site
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm entry page
+        run: test -f index.html</code></pre>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="assignments">
+          <header class="section-head reveal">
+            <div>
+              <p class="section-kicker">MODULE 05 / 课堂作业</p>
+              <h2>每份作业都要留下<br>“过程证据”</h2>
+            </div>
+            <p>
+              AI 时代的学习成果，不能只剩一份看起来很完整的答案。
+              原始问题、比较过程、证据来源、失败版本与最终判断，都是作品的一部分。
+            </p>
+          </header>
+
+          <div class="assignment-meta reveal">
+            <div class="meta-progress">
+              <div class="meta-progress-copy">
+                <span>我的作业进度</span>
+                <strong id="taskProgressText">0 / 14</strong>
+              </div>
+              <div class="meta-track"><span id="taskProgressBar"></span></div>
+            </div>
+            <button id="resetTasks" class="text-button" type="button">重置本地进度</button>
+          </div>
+
+          <div class="assignment-board">
+            <article class="assignment-card reveal">
+              <header><span>ASSIGNMENT 01</span><span class="difficulty">入门</span></header>
+              <h3>一个问题，三种问法</h3>
+              <p>选择你本周真正卡住的知识点，分别用“解释型”“练习型”“挑战型”指令询问。</p>
+              <dl>
+                <div><dt>交付</dt><dd>三条指令 + 回答差异对比</dd></div>
+                <div><dt>关键</dt><dd>找出哪种问法让你产生了新思考</dd></div>
+              </dl>
+              <label class="task-check"><input type="checkbox" data-task="assignment-1"><i></i><span>我已完成并保存记录</span></label>
+            </article>
+
+            <article class="assignment-card reveal">
+              <header><span>ASSIGNMENT 02</span><span class="difficulty">入门</span></header>
+              <h3>双模型对照实验</h3>
+              <p>把同一个问题交给两个 AI，记录相同点、冲突点与各自遗漏。回到教材或原始资料核实。</p>
+              <dl>
+                <div><dt>交付</dt><dd>一页对照表 + 一个可信来源</dd></div>
+                <div><dt>关键</dt><dd>不要以“哪个更像专家”作为证据</dd></div>
+              </dl>
+              <label class="task-check"><input type="checkbox" data-task="assignment-2"><i></i><span>我已完成并保存记录</span></label>
+            </article>
+
+            <article class="assignment-card reveal">
+              <header><span>ASSIGNMENT 03</span><span class="difficulty">进阶</span></header>
+              <h3>兴趣项目说明书</h3>
+              <p>用本页的“项目画布”写出用户、场景、最小功能和验证方法，让另一个 AI 主动挑错。</p>
+              <dl>
+                <div><dt>交付</dt><dd>项目卡 v2 + 风险清单</dd></div>
+                <div><dt>关键</dt><dd>删掉一个“听起来很大但无法验证”的功能</dd></div>
+              </dl>
+              <label class="task-check"><input type="checkbox" data-task="assignment-3"><i></i><span>我已完成并保存记录</span></label>
+            </article>
+
+            <article class="assignment-card reveal">
+              <header><span>ASSIGNMENT 04</span><span class="difficulty">进阶</span></header>
+              <h3>Codex 最小原型</h3>
+              <p>让 Codex 在指定文件夹中完成一个小功能。先写验收标准，再检查 diff 并亲自打开测试。</p>
+              <dl>
+                <div><dt>交付</dt><dd>可运行原型 + 修改前后截图</dd></div>
+                <div><dt>关键</dt><dd>能说清哪一处 AI 做错了或需要你修正</dd></div>
+              </dl>
+              <label class="task-check"><input type="checkbox" data-task="assignment-4"><i></i><span>我已完成并保存记录</span></label>
+            </article>
+
+            <article class="assignment-card reveal">
+              <header><span>ASSIGNMENT 05</span><span class="difficulty">协作</span></header>
+              <h3>GitHub 小步提交</h3>
+              <p>创建仓库与分支，完成一次有意义的提交，发起 Pull Request，并邀请一位同学评论。</p>
+              <dl>
+                <div><dt>交付</dt><dd>仓库链接 + 提交记录 + PR 说明</dd></div>
+                <div><dt>关键</dt><dd>提交粒度小，说明让陌生人也能看懂</dd></div>
+              </dl>
+              <label class="task-check"><input type="checkbox" data-task="assignment-5"><i></i><span>我已完成并保存记录</span></label>
+            </article>
+
+            <article class="assignment-card reveal">
+              <header><span>ASSIGNMENT 06</span><span class="difficulty">总结</span></header>
+              <h3>三分钟作品答辩</h3>
+              <p>在 3 分钟内说明：问题、用户、过程、证据、结果与一个尚未解决的限制。</p>
+              <dl>
+                <div><dt>交付</dt><dd>作品链接 + 讲解提纲</dd></div>
+                <div><dt>关键</dt><dd>不展示“AI 多厉害”，展示“你学会了什么”</dd></div>
+              </dl>
+              <label class="task-check"><input type="checkbox" data-task="assignment-6"><i></i><span>我已完成并保存记录</span></label>
+            </article>
+          </div>
+
+          <div class="evidence-timeline reveal">
+            <p class="section-kicker">EVIDENCE CHAIN / 证据链</p>
+            <h3>一份可信的 AI 辅助作业长什么样</h3>
+            <div class="timeline">
+              <div><span>01</span><strong>原始问题</strong><p>你在使用 AI 之前是怎么想的？</p></div>
+              <div><span>02</span><strong>关键指令</strong><p>只保留真正推动思考的 2–3 条。</p></div>
+              <div><span>03</span><strong>验证材料</strong><p>教材页码、论文链接、实验数据或测试结果。</p></div>
+              <div><span>04</span><strong>版本变化</strong><p>至少一个被删除、改写或推翻的想法。</p></div>
+              <div><span>05</span><strong>个人判断</strong><p>你最终相信什么，为什么，还有什么不确定。</p></div>
+            </div>
+          </div>
+
+          <div class="study-plan reveal">
+            <div class="plan-header">
+              <div>
+                <p class="section-kicker">7-DAY SPRINT</p>
+                <h3>把学习压进一周，而不是堆到期末</h3>
+              </div>
+              <span>每天 45–60 分钟</span>
+            </div>
+            <div class="plan-grid">
+              <article><span>DAY 01</span><h4>选题</h4><p>列 5 个真问题，选 1 个能在 7 天内验证的。</p></article>
+              <article><span>DAY 02</span><h4>提问</h4><p>完成三组提示词，保留原始回答。</p></article>
+              <article><span>DAY 03</span><h4>求证</h4><p>找 2 个独立来源，记录冲突。</p></article>
+              <article><span>DAY 04</span><h4>画布</h4><p>写清用户、场景、最小功能。</p></article>
+              <article><span>DAY 05</span><h4>制作</h4><p>用 Codex 做 v0.1，只求能跑。</p></article>
+              <article><span>DAY 06</span><h4>试用</h4><p>找 3 位同学使用，记下真实卡点。</p></article>
+              <article class="day-seven"><span>DAY 07</span><h4>发布</h4><p>提交 GitHub，完成 3 分钟复盘。</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="assessment">
+          <header class="section-head reveal">
+            <div>
+              <p class="section-kicker">MODULE 06 / 结课</p>
+              <h2>评价你做过的判断，<br>而不只是最终的页面</h2>
+            </div>
+            <p>
+              一个漂亮但无法解释的作品，不如一个朴素、可验证、能清楚复盘的版本。
+              下面的量表可以直接用于自评、同伴互评和课堂答辩。
+            </p>
+          </header>
+
+          <div class="rubric reveal">
+            <div class="rubric-row rubric-head">
+              <span>维度</span><span>关键表现</span><span>证据</span><span>权重</span>
+            </div>
+            <div class="rubric-row">
+              <strong>问题定义</strong>
+              <p>问题具体，用户、场景和边界清楚。</p>
+              <span>项目卡 v2</span>
+              <b>20%</b>
+            </div>
+            <div class="rubric-row">
+              <strong>AI 使用</strong>
+              <p>指令有目的，能对比、追问和识别错误。</p>
+              <span>指令与版本记录</span>
+              <b>20%</b>
+            </div>
+            <div class="rubric-row">
+              <strong>证据与验证</strong>
+              <p>事实能回溯，代码实际运行，局限被说明。</p>
+              <span>来源 + 测试结果</span>
+              <b>25%</b>
+            </div>
+            <div class="rubric-row">
+              <strong>作品完成度</strong>
+              <p>核心功能可用，界面清楚，能被目标用户打开。</p>
+              <span>可访问作品链接</span>
+              <b>20%</b>
+            </div>
+            <div class="rubric-row">
+              <strong>复盘表达</strong>
+              <p>能解释过程、取舍、失败与下一步。</p>
+              <span>3 分钟答辩</span>
+              <b>15%</b>
+            </div>
+          </div>
+
+          <div class="final-pitch reveal">
+            <div class="pitch-head">
+              <span>FINAL CHECK / 结课清单</span>
+              <h3>发布前，逐项确认</h3>
+            </div>
+            <div class="pitch-grid">
+              <label><input type="checkbox" data-task="final-1"><i></i><span>项目说明能在一分钟内读懂</span></label>
+              <label><input type="checkbox" data-task="final-2"><i></i><span>所有示例数据都标注了“示例”</span></label>
+              <label><input type="checkbox" data-task="final-3"><i></i><span>没有公开密钥、电话或敏感个人信息</span></label>
+              <label><input type="checkbox" data-task="final-4"><i></i><span>AI 生成内容经过事实与运行验证</span></label>
+            </div>
+          </div>
+
+          <div class="closing-note reveal">
+            <span class="closing-mark" aria-hidden="true">✳</span>
+            <p class="section-kicker">LAST WORD</p>
+            <h2>你不需要记住所有工具。<br>你需要的是：知道下一步该问什么。</h2>
+            <p>
+              工具会更新，界面会改变，模型名也会换。
+              但“提出真实问题、保留证据、做出最小版本、公开复盘”这套能力，会跟着你走得更久。
+            </p>
+            <a class="button button-primary" href="#top">回到顶部，选一个练习开始 <span>↑</span></a>
+          </div>
+        </section>
+
+        <section class="resources" aria-labelledby="resourceTitle">
+          <div>
+            <p class="section-kicker">OFFICIAL SOURCES</p>
+            <h2 id="resourceTitle">资料索引</h2>
+            <p>产品功能与操作会变化。动手前优先查看官方文档，不把教程截图当作永久规则。</p>
+          </div>
+          <div class="resource-links">
+            <a href="https://developers.openai.com/codex/" target="_blank" rel="noreferrer">
+              <span>OpenAI</span><strong>Codex 官方文档</strong><small>CLI、IDE、云端与本地工作流 ↗</small>
+            </a>
+            <a href="https://api-docs.deepseek.com/zh-cn/" target="_blank" rel="noreferrer">
+              <span>DeepSeek</span><strong>API 官方文档</strong><small>兼容接口、模型与调用方式 ↗</small>
+            </a>
+            <a href="https://docs.github.com/zh/get-started" target="_blank" rel="noreferrer">
+              <span>GitHub</span><strong>GitHub 入门文档</strong><small>仓库、分支、提交与协作 ↗</small>
+            </a>
+            <a href="https://developers.openai.com/codex/mcp" target="_blank" rel="noreferrer">
+              <span>OpenAI</span><strong>Codex MCP 文档</strong><small>连接外部工具与上下文 ↗</small>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <span class="footer-logo">AI 学习现场</span>
+      <p>把工具变成方法，把兴趣变成作品。</p>
+    </div>
+    <div class="footer-meta">
+      <span>课堂实践版 · 可继续编辑</span>
+      <span>提示词与项目卡只保存在本机</span>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
+  <script src="script.js"></script>
+</body>
+</html>
